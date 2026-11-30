@@ -39,10 +39,12 @@ public class RetrievePatientsDID extends HttpServlet {
 		Connection c = GetConnection.getConnection();
 		String did = request.getParameter("did");
 		System.out.println(did);
-		String sql = "select patients,name from doctor where did = "+did;
+		String sql = "select patients,name from doctor where did = ?";
 		try {
 			Statement s = c.createStatement();
-			ResultSet r = s.executeQuery(sql);
+			PreparedStatement psDid = c.prepareStatement(sql);
+			psDid.setString(1, did);
+			ResultSet r = psDid.executeQuery();
 			r.next();
 			String[] pList = r.getString("patients").split(",");
 			String name = r.getString("name");
